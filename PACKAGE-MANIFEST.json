@@ -1,0 +1,39 @@
+{
+  "package": "AUREON_CPANEL_403_FIXED",
+  "frontend_entry": "/assets/index-ByIPWsQU.js",
+  "stylesheet": "/assets/index-CKk0a8SE.css",
+  "api_entry": "public_html/api/v1/index.php",
+  "private_backend": [
+    "aureon-private/core.php",
+    "aureon-private/actions.php",
+    "aureon-private/config.example.php"
+  ],
+  "excluded": [
+    "live config.php",
+    "private upload data",
+    "error_log",
+    "nested empty api.zip",
+    "source workspace"
+  ],
+  "permissions": {
+    "public_directories": "0755",
+    "public_files": "0644",
+    "private_directories": "0750",
+    "private_files": "0640"
+  },
+  "migration_files": [
+    "001_core.sql",
+    "002_spaces.sql",
+    "003_languages.sql",
+    "004_progress.sql",
+    "005_security.sql",
+    "006_account_safety.sql",
+    "007_store_v2.sql",
+    "008_profile_progress.sql",
+    "009_message_reactions.sql",
+    "010_content_reactions.sql",
+    "011_stickers.sql",
+    "012_safety_mutes.sql",
+    "013_password_recovery.sql"
+  ]
+}

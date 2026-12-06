@@ -1,0 +1,16 @@
+AUREON API PATH + CONFIG FIX — INSTALLATION (BG)
+
+Този ZIP поправя откриването на private backend и отделя липсващ config.php от липсваща backend папка. Не презаписва frontend файловете, базата или съществуващия config.php.
+
+1) Направи backup на public_html/api/v1 и aureon-private.
+2) Качи ZIP-а в HOME директорията на cPanel акаунта — на същото ниво като public_html — НЕ вътре в public_html.
+3) Extract-ни върху съществуващите файлове. Пакетът съдържа само public_html/api/v1/* и aureon-private core/config.example файлове; не замества public_html/index.html/assets.
+4) Пакетът добавя защитена резервна папка: public_html/api/v1/_private/. PHP я открива чрез относителен път, дори ако cPanel блокира достъпа до папка над document root.
+5) Първо API предпочита външната aureon-private папка, ако в нея има core.php, actions.php и четим config.php. Ако не може да я използва, минава към api/v1/_private.
+6) Ако health-check покаже config_file=false: копирай съществуващия работещ config.php от aureon-private в public_html/api/v1/_private/config.php. Ако нямаш config.php, копирай config.example.php към config.php и попълни DB паролата. Не изпращай паролата в чат.
+   Примерните настройки са за базата xpzyabgl_aureonbase и DB user xpzyabgl_aureonbaseuser; провери пълните имена в cPanel.
+7) Отвори https://aureon-ai.online/api/v1/health-check.php и изпрати целия JSON резултат. Той не показва DB паролата или DB потребителя.
+8) Ако health-check покаже ok=true, отвори https://aureon-ai.online/api/v1/session. Очаква се JSON с csrf и authenticated.
+9) След като приключим диагностиката, изтрий public_html/api/v1/health-check.php.
+
+ВАЖНО: Не импортирай повторно database/001_core.sql или database/002_spaces.sql. Не изтривай база/таблици. Не излагай config.php в уеб достъп — _private/.htaccess забранява директни HTTP заявки.

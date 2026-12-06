@@ -1,0 +1,60 @@
+AUREON — CPANEL 403 / PERMISSIONS FIX
+=====================================
+
+Този архив е подготвен за Extract в HOME директорията на cPanel акаунта,
+едно ниво НАД public_html. Вътре има правилната структура:
+  public_html/       публичният сайт и API входът
+  aureon-private/    PHP core/actions и примерна конфигурация
+  database/          миграции и безопасна поправка за muted_users
+
+ВАЖНО ЗА СИГУРНОСТТА
+--------------------
+Оригиналният качен ZIP съдържаше реален config.php с DB парола и частни upload файлове.
+Те умишлено НЕ са включени в този архив. Не качвай и не споделяй config.php.
+Смени DB паролата в cPanel, защото тя присъстваше в предоставения архив.
+Съществуващият config.php на хостинга няма да бъде презаписан от този ZIP.
+
+ИНСТАЛИРАНЕ
+------------
+1. Направи backup на public_html и aureon-private.
+2. Качи този ZIP в HOME директорията (същото ниво като public_html), НЕ в public_html.
+3. Extract-ни върху съществуващите файлове. Не изтривай текущата папка aureon-private/uploads.
+4. Провери, че се получи:
+     /home/ТВОЯТ_АКАУНТ/public_html/index.html
+     /home/ТВОЯТ_АКАУНТ/public_html/assets/...
+     /home/ТВОЯТ_АКАУНТ/public_html/api/v1/index.php
+     /home/ТВОЯТ_АКАУНТ/aureon-private/core.php
+     /home/ТВОЯТ_АКАУНТ/aureon-private/actions.php
+     /home/ТВОЯТ_АКАУНТ/aureon-private/config.php   (старият, запази го)
+5. В cPanel File Manager → Change Permissions:
+   - public_html и всички поддиректории: 755
+   - публични файлове (index.html, .htaccess, assets, media, PHP): 644
+   - aureon-private: 750 (или 755 при хостинг, който изисква traverse access)
+   - aureon-private/uploads: 750 (или 755 при нужда от PHP-FPM достъп)
+   - private PHP файлове и config.php: 640 (или 644 ако PHP handler-ът не е в групата на акаунта)
+   НЕ задавай 777.
+6. Увери се, че домейнът сочи към тази public_html директория.
+7. Отвори https://aureon-ai.online/ и направи Ctrl+Shift+R.
+8. Провери https://aureon-ai.online/api/v1/session — трябва да върне JSON, не 403.
+9. Провери временно https://aureon-ai.online/api/v1/health-check.php. След проверката изтрий health-check.php.
+
+ЗАЩО БЕШЕ 403
+--------------
+В подадения ZIP папката public_html съдържаше само празни директории и api.zip с празни директории.
+Реалният index.html и assets бяха извън public_html, затова Apache нямаше начален файл в document root.
+Този архив премества production index.html, assets, media, stickers и API в правилния public_html.
+
+DATABASE
+--------
+Кодът в този ZIP е със същия core.php/actions.php като предишния AUREON V3 пакет.
+В стария error_log имаше липсваща таблица muted_users. В database/ има съвместими миграции.
+НЕ изпълнявай всички миграции повторно.
+Първо провери schema_migrations. Изпълни само липсващите версии в правилен ред.
+Ако единствено muted_users липсва, използвай database/PATCH-012-MUTED-USERS-IF-MISSING.sql.
+
+ПРАВА / 403
+------------
+Не използвай 777.
+Apache трябва да може да чете публичните файлове: директории 755, файлове 644.
+Не премахвай .htaccess от aureon-private или uploads — те забраняват директен HTTP достъп.
+Ако след правилните права има още 403, провери cPanel → Metrics → Errors и дали ModSecurity блокира заявката.

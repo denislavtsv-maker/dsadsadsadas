@@ -1,0 +1,48 @@
+{
+  "release": "AUREON_COSMIC_IDENTITY_REMASTER_20261205",
+  "base": "User-provided full cPanel host archive plus current functional source context",
+  "frontend": "Existing production Orbit browser-native ES modules; no cPanel Node.js build required",
+  "ui_changes": {
+    "profile_cover_max_desktop_px": 126,
+    "profile_cover_mobile_px": 92,
+    "public_and_private_profile_layout": "shared compact identity header",
+    "profile_studio": "rarity-specific medallion visuals and refined progress surfaces",
+    "community_identity": "existing upload/edit/display for community cover and avatar, refined card and header proportions",
+    "visual_asset_bridge": "supports current profile-cover and community cover selectors without replacing user uploads"
+  },
+  "backend": "PHP 8.3 + MySQL/MariaDB; existing host backend retained",
+  "preserved": [
+    "Orbit navigation",
+    "DM and groups",
+    "community channels",
+    "community roles and permission overrides",
+    "community attachments",
+    "emoji and stickers",
+    "Vault",
+    "Store",
+    "Profile Studio",
+    "site asset manager",
+    "admin tools"
+  ],
+  "migrations": [
+    "019_community_roles_permissions.sql",
+    "020_community_attachments.sql"
+  ],
+  "secrets_excluded": [
+    "aureon-private/config.php",
+    "aureon-private/uploads/*",
+    "error logs",
+    "production credentials"
+  ],
+  "validation": {
+    "javascript_syntax": "PASS — node --check on all packaged production JavaScript modules",
+    "php_syntax": "PASS — php -l on every packaged PHP file",
+    "relative_imports": "PASS — all 81 local relative imports resolve within app-v4-20261205",
+    "backend_copy_parity": "PASS — active private core/actions match protected API fallback copies byte-for-byte",
+    "required_deployment_paths": "PASS — frontend, CSS, API, health check, media, private backend and migrations are present",
+    "secret_and_upload_exclusion": "PASS — real config.php and private user uploads are not included",
+    "zip_integrity": "PASS — CRC validated after final build",
+    "live_cpanel_mysql_login": "NOT TESTED — requires user hosting/database",
+    "live_browser_visual_test": "NOT TESTED — requires live cPanel/browser session"
+  }
+}

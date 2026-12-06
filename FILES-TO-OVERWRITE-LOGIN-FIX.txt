@@ -1,0 +1,12 @@
+aureon-private/core.php
+aureon-private/actions.php
+public_html/api/v1/index.php
+public_html/api/v1/.htaccess
+public_html/api/v1/health-check.php (temporary; delete after verification)
+public_html/api/v1/_private/core.php
+public_html/api/v1/_private/actions.php
+public_html/api/v1/_private/.htaccess
+public_html/api/v1/_private/uploads/.htaccess
+aureon-private/.htaccess
+aureon-private/uploads/.htaccess
+database/015_workspace_pins.sql (run only if migration 015 is missing)

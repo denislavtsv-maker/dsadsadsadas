@@ -1,0 +1,21 @@
+{
+  "package": "AUREON_V3_PHASE2_CPANEL_LOGIN_FIXED",
+  "extract_location": "cPanel account HOME directory (one level above public_html)",
+  "api_entry": "public_html/api/v1/index.php",
+  "private_backend": [
+    "aureon-private/core.php",
+    "aureon-private/actions.php",
+    "public_html/api/v1/_private/core.php",
+    "public_html/api/v1/_private/actions.php"
+  ],
+  "migration": [
+    "database/015_workspace_pins.sql"
+  ],
+  "preserve": [
+    "aureon-private/config.php",
+    "aureon-private/uploads/",
+    "public_html/api/v1/_private/config.php"
+  ],
+  "frontend": "Not included; existing compiled frontend stays in place. Source ZIP includes frontend source only.",
+  "live_credentials_included": false
+}

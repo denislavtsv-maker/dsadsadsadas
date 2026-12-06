@@ -1,0 +1,8 @@
+AUREON V10 cPanel production deployment
+Release: 20261206-v10-cpanel-repair-1
+Root: public_html
+
+Included: production HTML/ESM app, assets, PHP API, complete private backend code, SQL migrations and Bulgarian install/report docs.
+Excluded: real config.php, user uploads, api/v1/error_log, Figma/source workspace, node_modules, tests and build tooling.
+
+Extract directly into public_html. Keep ~/aureon-private/config.php and existing upload data.

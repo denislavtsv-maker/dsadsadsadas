@@ -1,0 +1,46 @@
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Keep real API entry points and files, but route every virtual /api/v1 endpoint
+# through the PHP front controller from the document root. This also works when
+# the host does not apply the nested api/v1/.htaccess rules.
+RewriteRule ^api/v1/(?:index|health-check)\.php$ - [L,NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^api/v1/ - [L]
+RewriteRule ^api/v1/(.*)$ api/v1/index.php?__aureon_path=/$1 [QSA,L,NC]
+RewriteRule ^api(?:/|$) - [L]
+
+# Deny hidden files except the standard ACME well-known path.
+RewriteRule (^|/)\.(?!well-known/) - [F,L,NC]
+
+# Deny source, database, config, logs, backups, and archive artifacts in webroot.
+RewriteRule ^(?:source|src|public|production|database|aureon-private|scripts|node_modules|docs|tests|translations)(?:/|$) - [F,L,NC]
+RewriteRule \.(?:sql|ini|log|bak|old|dist|map|env|zip|md|csv|tsx|ts|yaml|yml|toml|json)$ - [F,L,NC]
+
+# Serve existing files and directories (assets, media, stickers, PHP entry points).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Client-side React Router fallback.
+RewriteRule ^ index.html [L]
+</IfModule>
+
+
+# AUREON_STATIC_MODULE_MIME
+<IfModule mod_mime.c>
+  AddType application/javascript .js .mjs
+  AddType text/css .css
+  AddType image/svg+xml .svg
+</IfModule>
+
+
+# AUREON_REVALIDATE_FRONTEND
+# Revalidate the app shell and module/style files after cPanel ZIP deployments.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(?:html|js|mjs|css)$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+</IfModule>

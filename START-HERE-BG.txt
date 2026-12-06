@@ -1,0 +1,16 @@
+AUREON V10 — cPanel deployment
+================================
+
+Този ZIP е подреден за директно Extract в public_html.
+
+1) Backup на public_html и MySQL/MariaDB.
+2) Extract ZIP директно в public_html с Replace.
+3) Запази ~/aureon-private/config.php и личните uploads.
+4) Отвори /api/v1/health-check.php.
+5) Приложи само миграциите в checks.migrations.missing от database/ в цифров ред.
+6) Провери /api/v1/session за HTTP 200 и после влез в AUREON.
+
+Пълни инструкции: docs/INSTALL-CPANEL-BG.md
+Доклад: docs/REPAIR-REPORT-BG.md
+
+Никога не качвай config.php, пароли, rate_key или лични uploads в публичен архив.

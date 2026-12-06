@@ -1,0 +1,6 @@
+public_html/index.html
+public_html/site-assets-bridge.js
+public_html/admin-media.php
+public_html/api/v1/index.php
+
+Do not overwrite config.php, uploads/, database/, or existing frontend assets/.
